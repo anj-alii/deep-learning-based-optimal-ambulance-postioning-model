@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics — Vignan Ambulance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0f1419;
+      --bg-secondary: #1a2332;
+      --bg-card: #1e2a3a;
+      --bg-hover: #253447;
+      --border: #2d3d52;
+      --text-primary: #f0f4f8;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-red: #ef4444;
+      --accent-orange: #f97316;
+      --accent-amber: #f59e0b;
+      --accent-emerald: #10b981;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border);
+      padding: 24px 0;
+    }
+
+    .logo {
+      padding: 0 24px 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .logo h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo span { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; -webkit-text-fill-color: initial; }
+
+    .nav-section { padding: 0 12px; }
+
+    .nav-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      margin-bottom: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 2px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+    .nav-item.active {
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--accent-blue);
+      border-left: 3px solid var(--accent-blue);
+    }
+
+    .main {
+      padding: 32px 40px;
+      overflow-y: auto;
+    }
+
+    .page-header {
+      margin-bottom: 32px;
+    }
+
+    .page-header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .page-header p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .analytics-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: all 0.2s ease;
+    }
+
+    .analytics-card:hover {
+      border-color: var(--accent-blue);
+      box-shadow: var(--shadow);
+    }
+
+    .analytics-card .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    .analytics-card .icon.blue { background: rgba(59, 130, 246, 0.2); }
+    .analytics-card .icon.green { background: rgba(16, 185, 129, 0.2); }
+    .analytics-card .icon.amber { background: rgba(245, 158, 11, 0.2); }
+
+    .analytics-card .label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .analytics-card .value {
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .cities-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .section-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .cities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+      padding: 24px;
+    }
+
+    .city-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      transition: all 0.2s ease;
+    }
+
+    .city-card:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .city-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-transform: capitalize;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .city-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .city-stat {
+      padding: 10px 12px;
+      background: var(--bg-primary);
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    .city-stat .k { color: var(--text-muted); }
+    .city-stat .v { font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+
+    .risk-bar {
+      margin-top: 12px;
+      display: flex;
+      gap: 4px;
+      height: 6px;
+      border-radius: 3px;
+      overflow: hidden;
+      background: var(--bg-primary);
+    }
+
+    .risk-bar .high { background: var(--accent-red); }
+    .risk-bar .medium { background: var(--accent-amber); }
+    .risk-bar .low { background: var(--accent-emerald); }
+
+    .empty-state {
+      padding: 64px 24px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state svg {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 20px;
+      opacity: 0.4;
+    }
+
+    .empty-state p { font-size: 1rem; margin-bottom: 8px; color: var(--text-secondary); }
+    .empty-state a {
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-weight: 500;
+      margin-top: 12px;
+      display: inline-block;
+    }
+
+    .empty-state a:hover { text-decoration: underline; }
+
+    @media (max-width: 1000px) {
+      .analytics-grid { grid-template-columns: 1fr; }
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { display: flex; padding: 16px; border-right: none; border-bottom: 1px solid var(--border); }
+      .nav-section { display: none; }
+      .logo { margin-bottom: 0; padding: 0; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="logo">
+        <h1>Vignan Ambulance</h1>
+        <span>Risk-Based Deployment System</span>
+      </div>
+      <nav class="nav-section">
+        <div class="nav-label">Main</div>
+        <a href="/" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Map Dashboard
+        </a>
+        <a href="/analytics" class="nav-item active">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Analytics
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <div class="page-header">
+        <h1>Analytics</h1>
+        <p>Overview of simulated cities, accident counts, and ambulance deployment</p>
+      </div>
+
+      <div class="analytics-grid" id="summaryCards">
+        <div class="analytics-card">
+          <div class="icon blue">🏙️</div>
+          <div class="label">Cities Simulated</div>
+          <div class="value" id="totalCities">0</div>
+        </div>
+        <div class="analytics-card">
+          <div class="icon green">📊</div>
+          <div class="label">Total Accidents</div>
+          <div class="value" id="totalAccidents">0</div>
+        </div>
+        <div class="analytics-card">
+          <div class="icon amber">🚑</div>
+          <div class="label">Ambulances Deployed</div>
+          <div class="value" id="totalAmbulances">0</div>
+        </div>
+      </div>
+
+      <div class="cities-section">
+        <div class="section-header">
+          <h2>City Breakdown</h2>
+        </div>
+        <div class="cities-grid" id="citiesGrid">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <p>No city data yet</p>
+            <small>Run simulations on the Map Dashboard to see analytics</small>
+            <a href="/">Go to Map Dashboard →</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    async function loadAnalytics() {
+      try {
+        const r = await fetch('/api/analytics');
+        const data = await r.json();
+        const cities = data.cities || [];
+
+        document.getElementById('totalCities').textContent = cities.length;
+        document.getElementById('totalAccidents').textContent = cities.reduce((s, c) => s + c.accidents, 0);
+        document.getElementById('totalAmbulances').textContent = cities.reduce((s, c) => s + c.ambulances, 0);
+
+        const grid = document.getElementById('citiesGrid');
+        if (!cities.length) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <p>No city data yet</p>
+              <small>Run simulations on the Map Dashboard to see analytics</small>
+              <a href="/">Go to Map Dashboard →</a>
+            </div>`;
+          return;
+        }
+
+        grid.innerHTML = cities.map(c => {
+          const total = c.high_risk + c.medium_risk + c.low_risk;
+          const highPct = total ? (c.high_risk / total) * 100 : 0;
+          const medPct = total ? (c.medium_risk / total) * 100 : 0;
+          const lowPct = total ? (c.low_risk / total) * 100 : 0;
+          return `
+            <div class="city-card">
+              <h3>${c.city}</h3>
+              <div class="city-stats">
+                <div class="city-stat"><span class="k">Accidents</span><br><span class="v">${c.accidents}</span></div>
+                <div class="city-stat"><span class="k">Ambulances</span><br><span class="v">${c.ambulances}</span></div>
+                <div class="city-stat"><span class="k">High Risk</span><br><span class="v" style="color:var(--accent-red)">${c.high_risk}</span></div>
+                <div class="city-stat"><span class="k">Medium</span><br><span class="v" style="color:var(--accent-amber)">${c.medium_risk}</span></div>
+              </div>
+              <div class="risk-bar" title="High / Medium / Low">
+                <span class="high" style="width:${highPct}%"></span>
+                <span class="medium" style="width:${medPct}%"></span>
+                <span class="low" style="width:${lowPct}%"></span>
+              </div>
+            </div>`;
+        }).join('');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    loadAnalytics();
+  </script>
+</body>
+</html>
